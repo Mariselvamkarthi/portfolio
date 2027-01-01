@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Light Editorial Surface Tokens (90%) */
+  --bg-canvas: #F9F8F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2F0EB;
+  --bg-muted: #EAE7E0;
+
+  /* Ink & Structural Hierarchy Tokens (8%) */
+  --ink-primary: #141413;
+  --ink-secondary: #52514C;
+  --ink-muted: #76746D;
+  --border-hairline: rgba(20, 20, 19, 0.09);
+  --border-strong: rgba(20, 20, 19, 0.22);
+
+  /* Brand Accent (2%) */
+  --accent-primary: #1E3A8A;
+  --accent-soft: rgba(30, 58, 138, 0.07);
+  --accent-border: rgba(30, 58, 138, 0.22);
+
+  /* UX Lens Annotation System */
+  --lens-bg: #FFFBEB;
+  --lens-ink: #92400E;
+  --lens-border: #F59E0B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: #FFFFFF;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.measure-prose {
+  max-width: 65ch;
+}
+
+/* Subtle UX Lens highlight pulse */
+.ux-lens-ring {
+  outline: 1.5px dashed rgba(217, 119, 6, 0.55);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes lensFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-lens-in {
+  animation: lensFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Brand Systems living microsite utilities */
+@keyframes brandStageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-brand-in {
+  animation: brandStageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes subtlePulseRing {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes avatarIdleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-avatar-float {
+  animation: avatarIdleFloat 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-avatar-float {
+    animation: none !important;
+  }
+}
+
+.animate-safe-zone {
+  animation: subtlePulseRing 3.4s ease-in-out infinite;
+}
+
+@keyframes ribbonSweep {
+  from {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+}
+
+.animate-ribbon-sweep {
+  animation: ribbonSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scoped specimen fonts strictly for /branding typography labs */
+.specimen-be-vietnam {
+  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+}
+
+.specimen-gantari {
+  font-family: 'Gantari', 'Plus Jakarta Sans', sans-serif;
+}
+
+.specimen-wix-display {
+  font-family: 'Wix Madefor Display', 'Plus Jakarta Sans', sans-serif;
+}
+
+.specimen-verdana {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* Architectural blueprint dot grid */
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle horizontal scrollbar hide for mobile anchor nav */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Brand Showcase 3-Card Viewport Interactions (Desktop Hover Only) */
+.brand-showcase-card {
+  box-shadow: 0 10px 30px -12px rgba(20, 20, 19, 0.22);
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-showcase-bg {
+  transition: transform 600ms ease-out;
+  will-change: transform;
+}
+
+.brand-showcase-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.36) 35%,
+    transparent 55%
+  );
+  transition: opacity 450ms ease-out;
+}
+
+.brand-showcase-scrim-hover {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.5) 42%,
+    rgba(0, 0, 0, 0.12) 70%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 450ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .brand-showcase-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -16px rgba(20, 20, 19, 0.38);
+  }
+
+  .brand-showcase-card:hover .brand-showcase-bg {
+    transform: scale(1.06);
+  }
+
+  .brand-showcase-card:hover .brand-showcase-scrim-hover {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .brand-showcase-card:hover,
+  .brand-showcase-card:hover .brand-showcase-bg {
+    transform: none !important;
+  }
+}
